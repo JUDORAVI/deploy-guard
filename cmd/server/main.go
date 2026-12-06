@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/JUDORAVI/sre-deploy-guard/internal/app"
+	"github.com/JUDORAVI/deploy-guard/internal/app"
 )
 
 func main() {

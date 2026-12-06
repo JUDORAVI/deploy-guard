@@ -19,7 +19,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: deploy-sre-deploy-guard-${{ inputs.target || 'ecs' }}
+  group: deploy-deploy-guard-${{ inputs.target || 'ecs' }}
   cancel-in-progress: false
 
 env:

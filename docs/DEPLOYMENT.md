@@ -6,7 +6,7 @@ The image is built once, pushed to **GHCR**, then rolled out to **ECS Fargate** 
 
 ## Required GitHub configuration
 
-Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/sre-deploy-guard`.
+Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/deploy-guard`.
 
 ### Secrets
 
@@ -36,17 +36,17 @@ registry secret.
 ## Configure with the GitHub CLI
 
 ```bash
-gh secret set AWS_ROLE_ARN --repo JUDORAVI/sre-deploy-guard \
+gh secret set AWS_ROLE_ARN --repo JUDORAVI/deploy-guard \
   --body "arn:aws:iam::<ACCOUNT_ID>:role/github-actions-deploy-guard"
 
-gh variable set AWS_REGION --repo JUDORAVI/sre-deploy-guard --body "us-east-1"
-gh variable set ECS_CLUSTER --repo JUDORAVI/sre-deploy-guard --body "deploy-guard-dev"
-gh variable set ECS_SERVICE --repo JUDORAVI/sre-deploy-guard --body "deploy-guard-dev"
-gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/sre-deploy-guard --body "deploy-guard-dev"
-gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/sre-deploy-guard --body "deploy-guard"
-gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/sre-deploy-guard --body "deploy-guard-dev"
-gh variable set K8S_NAMESPACE --repo JUDORAVI/sre-deploy-guard --body "deploy-guard"
-gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-deploy-guard --body "deploy-guard"
+gh variable set AWS_REGION --repo JUDORAVI/deploy-guard --body "us-east-1"
+gh variable set ECS_CLUSTER --repo JUDORAVI/deploy-guard --body "deploy-guard-dev"
+gh variable set ECS_SERVICE --repo JUDORAVI/deploy-guard --body "deploy-guard-dev"
+gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/deploy-guard --body "deploy-guard-dev"
+gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/deploy-guard --body "deploy-guard"
+gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/deploy-guard --body "deploy-guard-dev"
+gh variable set K8S_NAMESPACE --repo JUDORAVI/deploy-guard --body "deploy-guard"
+gh variable set K8S_DEPLOYMENT --repo JUDORAVI/deploy-guard --body "deploy-guard"
 ```
 
 ## AWS OIDC role
@@ -67,14 +67,14 @@ gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-deploy-guard --body "deploy-g
      cluster RBAC expects for the mapped IAM principal.
 4. Set `AWS_ROLE_ARN` to the role ARN.
 
-The reusable Terraform for this lives in the `sre-toolbox` repo under
+The reusable Terraform for this lives in the `toolbox` repo under
 `terraform/github-oidc/`.
 
 ## Run a deployment
 
 ```bash
-gh workflow run deploy.yml --repo JUDORAVI/sre-deploy-guard -f target=ecs
-gh workflow run deploy.yml --repo JUDORAVI/sre-deploy-guard -f target=eks
+gh workflow run deploy.yml --repo JUDORAVI/deploy-guard -f target=ecs
+gh workflow run deploy.yml --repo JUDORAVI/deploy-guard -f target=eks
 ```
 
 Or locally:
@@ -86,7 +86,7 @@ ECS_CLUSTER=deploy-guard-dev \
 ECS_SERVICE=deploy-guard-dev \
 ECS_TASK_DEFINITION=deploy-guard-dev \
 ECS_CONTAINER_NAME=deploy-guard \
-IMAGE=ghcr.io/JUDORAVI/sre-deploy-guard:latest \
+IMAGE=ghcr.io/JUDORAVI/deploy-guard:latest \
 ./scripts/deploy-ecs.sh
 
 # EKS
@@ -94,7 +94,7 @@ AWS_REGION=us-east-1 \
 EKS_CLUSTER_NAME=deploy-guard-dev \
 K8S_NAMESPACE=deploy-guard \
 K8S_DEPLOYMENT=deploy-guard \
-IMAGE=ghcr.io/JUDORAVI/sre-deploy-guard:latest \
+IMAGE=ghcr.io/JUDORAVI/deploy-guard:latest \
 ./scripts/deploy-eks.sh
 ```
 
