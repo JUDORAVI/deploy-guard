@@ -1,0 +1,17 @@
+bin/
+dist/
+*.exe
+*.test
+*.out
+.env
+.env.*
+!.env.example
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+.DS_Store
+.idea/
+.vscode/
+coverage.out
+.terraform.lock.hcl

@@ -1,0 +1,16 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {"type": "stat", "title": "Tracked records", "gridPos": {"h": 5, "w": 6, "x": 0, "y": 0},
+     "targets": [{"expr": "app_items", "refId": "A"}]},
+    {"type": "stat", "title": "Actions / sec", "gridPos": {"h": 5, "w": 6, "x": 6, "y": 0},
+     "targets": [{"expr": "rate(app_actions_total[5m])", "refId": "A"}]},
+    {"type": "timeseries", "title": "Requests", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 5},
+     "targets": [{"expr": "rate(app_requests_total[5m])", "refId": "A"}]}
+  ],
+  "schemaVersion": 39,
+  "title": "Deploy Guard",
+  "uid": "deploy-guard",
+  "version": 1
+}

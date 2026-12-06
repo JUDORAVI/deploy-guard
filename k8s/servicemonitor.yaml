@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: deploy-guard
+  namespace: deploy-guard
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: deploy-guard
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

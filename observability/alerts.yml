@@ -1,0 +1,25 @@
+groups:
+  - name: deploy-guard
+    rules:
+      - alert: AppDown
+        expr: up{job="app"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Deploy Guard is down"
+          description: "No scrape target has been up for 2 minutes."
+      - alert: HighRequestLatency
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 latency above 500ms"
+      - alert: RecordBacklog
+        expr: app_items > 1000
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Record backlog is growing"

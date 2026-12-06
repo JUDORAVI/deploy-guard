@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: deploy-guard
+  namespace: deploy-guard
+  labels:
+    app.kubernetes.io/name: deploy-guard
+spec:
+  selector:
+    app.kubernetes.io/name: deploy-guard
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

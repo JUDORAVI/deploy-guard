@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: deploy-guard
+  labels:
+    app.kubernetes.io/name: deploy-guard

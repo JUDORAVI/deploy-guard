@@ -1,0 +1,8 @@
+.git
+.gitignore
+.github
+terraform
+k8s
+observability
+data
+*.md

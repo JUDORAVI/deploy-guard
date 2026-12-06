@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deploy Guard · SRE</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <div><h1>Deploy Guard</h1><p>A risk gate that says no before a bad deploy reaches users</p></div>
+  </div>
+  <div class="meta">
+    <span class="pill">Go · HTMX · Terraform</span>
+    <span class="pill">{{.Resource}}s: {{len .Items}}</span>
+  </div>
+</header>
+<main>
+  <section class="hero panel">
+    <div>
+      <h2>Score release risk from checks, canary flags and service criticality, then approve, review or block the deploy.</h2>
+      <p class="muted">In-memory demo service. Every mutation is available over a small JSON API and rendered with HTMX.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn ghost" href="/metrics">Prometheus metrics</a>
+      <button class="btn" hx-post="/api/simulate" hx-target="#items" hx-swap="innerHTML">Simulate</button>
+    </div>
+  </section>
+  <section class="cards">
+    {{range $k := sortedKeys .Summary}}
+    <article class="card"><span class="muted">{{$k}}</span><strong>{{index $.Summary $k}}</strong></article>
+    {{end}}
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>{{.Resource}}s</h2><span class="muted">auto-refresh 5s</span></div>
+    <form class="create" hx-post="/api/items" hx-target="#items" hx-swap="innerHTML" hx-on::after-request="this.reset()">
+      <input name="name" placeholder="Name" required>
+      <input name="owner" placeholder="Owner / team">
+      <button class="btn" type="submit">Add {{.Resource}}</button>
+    </form>
+    <div id="items" hx-get="/partials/items" hx-trigger="every 5s" hx-swap="innerHTML">
+      {{template "items" .}}
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Live activity</h2><span class="muted">server-sent events</span></div>
+    <div id="log" class="log"></div>
+  </section>
+</main>
+<footer><span>Deploy Guard</span><span>Demo / research software · not production advice</span></footer>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
+
+{{define "items"}}
+<table>
+<thead><tr><th>Name</th><th>Owner</th><th>Status</th><th>Score</th><th>Signals</th><th>Actions</th></tr></thead>
+<tbody>
+{{range $it := .Items}}
+<tr>
+<td><strong>{{$it.Name}}</strong><div class="muted tiny">{{$it.ID}}</div></td>
+<td>{{$it.Owner}}</td>
+<td><span class="badge {{statusClass $it.Status}}">{{$it.Status}}</span></td>
+<td class="num">{{printf "%.1f" $it.Score}}</td>
+<td class="signals">{{range pairs $it.Fields}}<span class="chip">{{.Key}} <b>{{.Value}}</b></span>{{end}}</td>
+<td class="actions">
+{{range $a := $.Actions}}<button class="btn tiny" hx-post="/api/items/{{$it.ID}}/action" hx-vals='{"action":"{{$a.Key}}"}' hx-target="#items" hx-swap="innerHTML">{{$a.Label}}</button>{{end}}
+<button class="btn tiny danger" hx-delete="/api/items/{{$it.ID}}" hx-target="#items" hx-swap="innerHTML">Delete</button>
+</td>
+</tr>
+{{else}}
+<tr><td colspan="6" class="muted">No {{.Resource}}s yet — add one above.</td></tr>
+{{end}}
+</tbody>
+</table>
+{{end}}
